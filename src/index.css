@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+:root {
+  /* Crisp Apple-inspired alabaster & light frosted glass tokens */
+  --surface-canvas: #f5f5f7;
+  --surface-warm: #f2f1ed;
+  --surface-card: #ffffff;
+  --surface-card-strong: rgba(255, 255, 255, 0.88);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #424245;
+  --text-muted: #6e6e73;
+
+  --border-glass: rgba(255, 255, 255, 0.86);
+  --border-subtle: rgba(29, 29, 31, 0.08);
+  --border-medium: rgba(29, 29, 31, 0.14);
+
+  --accent-espresso: #1d1d1f;
+  --accent-gold: #9c7838;
+
+  /* Backwards-compatible aliases */
+  --cf-vanilla: #f5f5f7;
+  --cf-cream: #ffffff;
+  --cf-parchment: #ecebe7;
+  --cf-espresso: #1d1d1f;
+  --cf-cocoa: #424245;
+  --cf-muted: #6e6e73;
+  --cf-caramel: #9c7838;
+  --cf-ink-line: rgba(29, 29, 31, 0.08);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radius */
+  --radius-card: 22px;
+  --radius-panel: 26px;
+  --radius-control: 9999px;
+}
+
+html {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  /* Subtle non-fixed ambient light wash so Apple Liquid Glass visibly refracts without scroll lag */
+  background-image:
+    radial-gradient(60% 42% at 14% 8%, rgba(224, 186, 128, 0.34), transparent 72%),
+    radial-gradient(50% 38% at 86% 12%, rgba(146, 184, 235, 0.36), transparent 70%),
+    radial-gradient(56% 42% at 52% 46%, rgba(224, 198, 218, 0.24), transparent 74%),
+    radial-gradient(52% 38% at 22% 82%, rgba(164, 204, 224, 0.22), transparent 74%);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Restore crisp hand pointer cursor across Tailwind v4 interactive controls */
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+summary,
+[role="button"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="range"]:not(:disabled),
+label:has(input[type="checkbox"]:not(:disabled)) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  cursor: text;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky nav frosted Apple glass */
+.apple-glass-nav {
+  background: rgba(248, 248, 250, 0.78);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid rgba(29, 29, 31, 0.07);
+}
+
+/* Fast Apple surface cards — zero heavy per-card blur loops */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 30px -18px rgba(0, 0, 0, 0.12);
+}
+
+.apple-glass-subtle {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(29, 29, 31, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.apple-glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(29, 29, 31, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 20px -10px rgba(0, 0, 0, 0.07);
+  contain: layout style;
+}
+
+/* Full frosted glass panel for Checkout, Confirmation & Modals */
+.apple-glass-panel {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 50px -24px rgba(29, 29, 31, 0.16);
+}
+
+.apple-glass-input {
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(29, 29, 31, 0.12);
+  box-shadow: inset 0 1px 2px rgba(29, 29, 31, 0.03);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.apple-glass-input:focus {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(29, 29, 31, 0.45);
+  box-shadow: 0 0 0 3px rgba(156, 120, 56, 0.16);
+}
+
+.apple-glass-modal {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 36px 96px -26px rgba(0, 0, 0, 0.28);
+}
+
+.apple-checkout-backdrop {
+  background-color: #f3f3f7;
+  background-image:
+    radial-gradient(60% 48% at 16% 12%, rgba(222, 186, 130, 0.42), transparent 72%),
+    radial-gradient(54% 44% at 84% 18%, rgba(148, 186, 236, 0.42), transparent 70%),
+    radial-gradient(56% 46% at 52% 86%, rgba(228, 200, 212, 0.34), transparent 72%);
+}
+
+/* Padded badge discipline */
+.num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ReactBits ShinyText metallic gold-espresso shimmer */
+@keyframes cf-shiny-sweep {
+  0% {
+    background-position: 160% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+.shiny-foil-text {
+  background-image: linear-gradient(
+    110deg,
+    #1d1d1f 0%,
+    #1d1d1f 36%,
+    #a8803c 49%,
+    #d4b375 54%,
+    #1d1d1f 66%,
+    #1d1d1f 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cf-shiny-sweep 5.8s linear infinite;
+}
+
+.shiny-foil-text-light {
+  background-image: linear-gradient(
+    110deg,
+    #f5f5f7 0%,
+    #f5f5f7 38%,
+    #e5c989 52%,
+    #f5f5f7 66%,
+    #f5f5f7 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cf-shiny-sweep 5.8s linear infinite;
+}
+
+/* ReactBits SpotlightCard distortion wave ring */
+@keyframes cf-distortion-wave {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+.distortion-wave-ring {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1.5px solid rgba(156, 120, 56, 0.35);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42), transparent 68%);
+  animation: cf-distortion-wave 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tactile press feedback for buttons when Liquid Glass is toggled off */
+.cf-btn-ripple-host {
+  position: relative;
+  overflow: hidden;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, opacity 180ms ease;
+}
+
+.cf-btn-ripple-host:active {
+  transform: scale(0.97);
+}
+
+/* Smooth page slide-and-fade entrance for Bag, Checkout, Confirmation */
+@keyframes cf-view-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.page-appear,
+.page-enter {
+  animation: cf-view-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth modal entrance */
+@keyframes cf-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-appear {
+  animation: cf-modal-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth scroll-reveal pack transition inside Quick View */
+@keyframes cf-pack-swap {
+  from {
+    opacity: 0.45;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pack-swap-anim {
+  animation: cf-pack-swap 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle accordion disclosure */
+.accordion-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-fold[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-fold-inner {
+  overflow: hidden;
+}
+
+/* Ambient floating header-badge bump when cart updates */
+@keyframes cf-bag-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.bag-bump {
+  animation: cf-bag-bump 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll reveal helper (zero opacity stall if JS disabled) */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.gentle-motion *,
+.gentle-motion *::before,
+.gentle-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

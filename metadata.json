@@ -1,0 +1,6 @@
+{
+  "name": "Crumb & Foil",
+  "description": "Playful illustrated artisanal chocolate house featuring a scroll-controlled unwrapping story, interactive ReactBits animations, full Liquid Glass UI controls, shopping cart, and simulated checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
